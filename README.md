@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.md)
 [![R ≥ 4.3](https://img.shields.io/badge/R-%E2%89%A5%204.3-276DC3.svg)](https://www.r-project.org/)
 [![Status: under review](https://img.shields.io/badge/article-under%20review-orange.svg)](#citation)
-<!-- TODO: Zenodo DOI badge, e.g. [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.TODO.svg)](https://doi.org/10.5281/zenodo.TODO) -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25387420.svg)](https://doi.org/10.5281/zenodo.25387420)
 
 Analysis code for the article
 
@@ -179,7 +179,7 @@ Suveges SB, Fotso FW, Eftimie R. Same imports, more transmission: increasing cli
 of chikungunya virus, mainland France, 2010–2025 – a modelling study. Manuscript under review.
 
 Suveges SB (2026). chikvfrance: analysis code, version 1.0.0. Zenodo.
-https://doi.org/10.5281/zenodo.TODO
+https://doi.org/10.5281/zenodo.25387420
 ```
 
 Citation metadata are in [`CITATION.cff`](CITATION.cff).

@@ -2,10 +2,10 @@ cff-version: 1.2.0
 message: "If you use this code, please cite the article below and this software."
 title: "chikvfrance: climate-conditioned amplification of chikungunya in mainland France, 2010-2025 (analysis code)"
 version: 1.0.0
-date-released: "2026-12-18"          # TODO: set to the date of the GitHub release
+date-released: "2026-12-18"
 license: MIT
 repository-code: "https://github.com/unky4/chikv-climate-france"
-# doi: "10.5281/zenodo.TODO"         # TODO: Zenodo DOI of the archived release
+doi: "10.5281/zenodo.25387420"
 authors:
   - family-names: "Suveges"
     given-names: "Szabolcs Balint"
