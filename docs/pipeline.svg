@@ -1,0 +1,296 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="945" viewBox="0 0 1480 945" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Analysis pipeline</title>
+  <desc id="d">Public input data feed a climate-driven SEIR-SEI transmission model; the habitat scale kappa is calibrated by maximum likelihood; the fitted model is used in eight analyses; the pipeline writes checks, tables and manuscript displays.</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e40af"/>
+    </marker>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+    <linearGradient id="heat" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#fef3c7"/><stop offset="1" stop-color="#b91c1c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background -->
+  <rect x="0" y="0" width="1480" height="945" rx="18" fill="#ffffff"/>
+
+  <!-- title -->
+  <text x="30" y="52" font-size="25" font-weight="700" fill="#0f172a">Climate-conditioned chikungunya amplification in mainland France, 2010–2025</text>
+  <text x="30" y="80" font-size="14.5" fill="#475569">Analysis pipeline v1.0 — one command runs everything, from public data to manuscript figures:
+    <tspan font-family="Consolas, 'SFMono-Regular', Menlo, monospace" fill="#0f172a" font-weight="600">Rscript run_pipeline.R</tspan></text>
+
+  <!-- ===================== section headers ===================== -->
+  <g font-size="13" font-weight="700" letter-spacing="1.2">
+    <circle cx="42" cy="111" r="11" fill="#0f766e"/><text x="42" y="115.5" fill="#fff" text-anchor="middle" font-size="12">1</text>
+    <text x="60" y="116" fill="#0f766e">INPUT DATA</text>
+    <circle cx="312" cy="111" r="11" fill="#1d4ed8"/><text x="312" y="115.5" fill="#fff" text-anchor="middle" font-size="12">2</text>
+    <text x="330" y="116" fill="#1d4ed8">TRANSMISSION MODEL</text>
+    <circle cx="606" cy="111" r="11" fill="#6d28d9"/><text x="606" y="115.5" fill="#fff" text-anchor="middle" font-size="12">3</text>
+    <text x="624" y="116" fill="#6d28d9">CALIBRATION</text>
+    <circle cx="906" cy="111" r="11" fill="#b45309"/><text x="906" y="115.5" fill="#fff" text-anchor="middle" font-size="12">4</text>
+    <text x="924" y="116" fill="#b45309">ANALYSES</text>
+    <text x="1450" y="116" fill="#94a3b8" text-anchor="end" font-size="11" font-weight="600" letter-spacing="0.4">grey tags = stage in run_pipeline.R</text>
+  </g>
+
+  <!-- ===================== 1. INPUT DATA ===================== -->
+  <g filter="url(#sh)">
+    <rect x="30" y="135" width="240" height="118" rx="10" fill="#f0fdfa" stroke="#5eead4"/>
+    <rect x="30" y="265" width="240" height="118" rx="10" fill="#f0fdfa" stroke="#5eead4"/>
+    <rect x="30" y="395" width="240" height="118" rx="10" fill="#f0fdfa" stroke="#5eead4"/>
+    <rect x="30" y="525" width="240" height="118" rx="10" fill="#f0fdfa" stroke="#5eead4"/>
+  </g>
+  <g font-size="12" fill="#334155">
+    <text x="46" y="161" font-size="14.5" font-weight="700" fill="#0f766e">Climate (ERA5)</text>
+    <text x="46" y="186">Daily temperature, humidity and</text>
+    <text x="46" y="204">precipitation, 257 grid points</text>
+    <text x="46" y="222">Open-Meteo API · 2010–2026</text>
+    <text x="46" y="240" font-size="11" fill="#64748b">national cos(latitude)-weighted means</text>
+
+    <text x="46" y="291" font-size="14.5" font-weight="700" fill="#0f766e">Reported cases</text>
+    <text x="46" y="316">Imported and locally acquired,</text>
+    <text x="46" y="334">annual and monthly, 2010–2024</text>
+    <text x="46" y="352">ECDC Surveillance Atlas</text>
+
+    <text x="46" y="421" font-size="14.5" font-weight="700" fill="#0f766e">2025 season</text>
+    <text x="46" y="446">Santé publique France bulletin:</text>
+    <text x="46" y="464">2398 imported · 809 local</text>
+    <text x="46" y="482">local timing: ECDC cluster windows</text>
+
+    <text x="46" y="551" font-size="14.5" font-weight="700" fill="#0f766e">2025 import timing</text>
+    <text x="46" y="576">Odissé (Santé publique France):</text>
+    <text x="46" y="594">monthly notifications, mainland</text>
+    <text x="46" y="612">departments, 2025</text>
+  </g>
+  <!-- glyphs -->
+  <path d="M198,160 q5.3,-13 10.6,0 t10.6,0 t10.6,0 t10.6,0 t10.6,0 t5.3,-6" fill="none" stroke="#14b8a6" stroke-width="2" stroke-linecap="round"/>
+  <g fill="#14b8a6">
+    <rect x="206" y="286" width="7" height="6"/><rect x="216" y="280" width="7" height="12"/><rect x="226" y="284" width="7" height="8"/>
+    <rect x="236" y="274" width="7" height="18"/><rect x="246" y="282" width="7" height="10"/><rect x="256" y="285" width="7" height="7"/>
+    <rect x="206" y="420" width="7" height="2"/><rect x="216" y="416" width="7" height="6"/><rect x="226" y="404" width="7" height="18"/>
+    <rect x="236" y="409" width="7" height="13"/><rect x="246" y="415" width="7" height="7"/><rect x="256" y="419" width="7" height="3"/>
+    <rect x="206" y="550" width="7" height="2"/><rect x="216" y="537" width="7" height="15"/><rect x="226" y="541" width="7" height="11"/>
+    <rect x="236" y="534" width="7" height="18"/><rect x="246" y="544" width="7" height="8"/><rect x="256" y="548" width="7" height="4"/>
+  </g>
+  <rect x="30" y="655" width="240" height="35" rx="8" fill="#ffffff" stroke="#5eead4" stroke-dasharray="5 4"/>
+  <text x="150" y="677" font-size="11.5" fill="#0f766e" text-anchor="middle"><tspan font-family="Consolas, Menlo, monospace">download_data.R</tspan>: fetched if missing</text>
+  <text x="262" y="640" font-size="10.5" fill="#94a3b8" text-anchor="end">stage 1</text>
+
+  <!-- ===================== 2. MODEL ===================== -->
+  <rect x="300" y="135" width="264" height="555" rx="12" fill="#eff6ff" stroke="#93c5fd" filter="url(#sh)"/>
+  <text x="316" y="162" font-size="15" font-weight="700" fill="#1d4ed8">Climate-driven SEIR–SEI model</text>
+  <text x="316" y="181" font-size="12" fill="#475569">humans × <tspan font-style="italic">Aedes albopictus</tspan>, daily ODEs</text>
+
+  <rect x="316" y="196" width="232" height="46" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="432" y="215" font-size="12.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">T(t) · RH(t) · photoperiod</text>
+  <text x="432" y="233" font-size="11" fill="#475569" text-anchor="middle">daily national forcing, 2009–2026</text>
+  <line x1="432" y1="242" x2="432" y2="262" stroke="#475569" stroke-width="1.6" marker-end="url(#ah)"/>
+  <rect x="316" y="264" width="232" height="34" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="432" y="285" font-size="11.5" fill="#1e3a8a" text-anchor="middle">thermal &amp; humidity traits (Brière curves)</text>
+  <line x1="432" y1="298" x2="432" y2="316" stroke="#475569" stroke-width="1.6" marker-end="url(#ah)"/>
+
+  <text x="316" y="331" font-size="11" font-weight="700" fill="#1e3a8a">Vector (per human)</text>
+  <g font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="middle">
+    <rect x="316" y="338" width="46" height="34" rx="6" fill="#dbeafe" stroke="#60a5fa"/>
+    <rect x="378" y="338" width="46" height="34" rx="6" fill="#dbeafe" stroke="#60a5fa"/>
+    <rect x="440" y="338" width="46" height="34" rx="6" fill="#dbeafe" stroke="#60a5fa"/>
+    <rect x="502" y="338" width="46" height="34" rx="6" fill="#bfdbfe" stroke="#3b82f6"/>
+    <text x="339" y="360">A</text>
+    <text x="398" y="360">S<tspan font-size="9" dy="3">v</tspan></text>
+    <text x="460" y="360">E<tspan font-size="9" dy="3">v</tspan></text>
+    <text x="522" y="360">I<tspan font-size="9" dy="3">v</tspan></text>
+  </g>
+  <g stroke="#475569" stroke-width="1.5" marker-end="url(#ah)">
+    <line x1="362" y1="355" x2="377" y2="355"/><line x1="424" y1="355" x2="439" y2="355"/><line x1="486" y1="355" x2="501" y2="355"/>
+  </g>
+
+  <text x="316" y="441" font-size="11" font-weight="700" fill="#1e3a8a">Humans</text>
+  <g font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="middle">
+    <rect x="316" y="448" width="46" height="34" rx="6" fill="#dbeafe" stroke="#60a5fa"/>
+    <rect x="378" y="448" width="46" height="34" rx="6" fill="#dbeafe" stroke="#60a5fa"/>
+    <rect x="440" y="448" width="46" height="34" rx="6" fill="#bfdbfe" stroke="#3b82f6"/>
+    <rect x="502" y="448" width="46" height="34" rx="6" fill="#dbeafe" stroke="#60a5fa"/>
+    <text x="339" y="470">S</text><text x="401" y="470">E</text><text x="463" y="470">I</text><text x="525" y="470">R</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.5" marker-end="url(#ah)">
+    <line x1="362" y1="465" x2="377" y2="465"/><line x1="424" y1="465" x2="439" y2="465"/><line x1="486" y1="465" x2="501" y2="465"/>
+  </g>
+  <!-- transmission by bites -->
+  <g fill="none" stroke="#1e40af" stroke-width="1.4" stroke-dasharray="4 3">
+    <path d="M525,373 C525,412 372,405 370,459" marker-end="url(#ahb)"/>
+    <path d="M463,447 C463,408 432,400 432,360" marker-end="url(#ahb)"/>
+  </g>
+  <text x="548" y="410" font-size="10.5" fill="#1e40af" text-anchor="end">bites</text>
+  <line x1="463" y1="522" x2="463" y2="485" stroke="#475569" stroke-width="1.6" marker-end="url(#ah)"/>
+  <text x="463" y="537" font-size="11" fill="#334155" text-anchor="middle">ι(t): observed imported cases</text>
+
+  <rect x="316" y="556" width="232" height="58" rx="9" fill="#1d4ed8"/>
+  <text x="432" y="580" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">G<tspan font-size="11" dy="4">y</tspan><tspan dy="-4">(κ)</tspan></text>
+  <text x="432" y="601" font-size="11.5" fill="#dbeafe" text-anchor="middle">local cases per imported case in year y</text>
+  <g font-size="11" fill="#475569">
+    <text x="316" y="638">unit-import runs, scaled by the observed</text>
+    <text x="316" y="655">annual imports I<tspan font-size="8" dy="3">y</tspan><tspan dy="-3"> · deSolve lsoda</tspan></text>
+  </g>
+  <text x="556" y="682" font-size="10.5" fill="#94a3b8" text-anchor="end">stages 2–3</text>
+
+  <!-- ===================== 3. CALIBRATION ===================== -->
+  <rect x="594" y="135" width="270" height="555" rx="12" fill="#f5f3ff" stroke="#c4b5fd" filter="url(#sh)"/>
+  <text x="610" y="162" font-size="15" font-weight="700" fill="#6d28d9">Calibration of κ</text>
+  <text x="610" y="181" font-size="12" fill="#475569">habitat scale · 16 seasons, 2010–2025</text>
+  <rect x="610" y="196" width="238" height="62" rx="8" fill="#ffffff" stroke="#c4b5fd"/>
+  <g font-size="14" fill="#3b0764" text-anchor="middle">
+    <text x="729" y="221">L<tspan font-size="9.5" dy="3">y</tspan><tspan dy="-3"> ~ NegBin(μ</tspan><tspan font-size="9.5" dy="3">y</tspan><tspan dy="-3">, θ)</tspan></text>
+    <text x="729" y="245">μ<tspan font-size="9.5" dy="3">y</tspan><tspan dy="-3"> = I</tspan><tspan font-size="9.5" dy="3">y</tspan><tspan dy="-3"> · G</tspan><tspan font-size="9.5" dy="3">y</tspan><tspan dy="-3">(κ)</tspan></text>
+  </g>
+  <!-- profile likelihood sketch -->
+  <g>
+    <line x1="624" y1="370" x2="838" y2="370" stroke="#94a3b8" stroke-width="1.2"/>
+    <line x1="624" y1="274" x2="624" y2="370" stroke="#94a3b8" stroke-width="1.2"/>
+    <line x1="624" y1="336" x2="838" y2="336" stroke="#a78bfa" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <line x1="676" y1="336" x2="676" y2="370" stroke="#7c3aed" stroke-width="1" stroke-dasharray="2 3"/>
+    <line x1="784" y1="336" x2="784" y2="370" stroke="#7c3aed" stroke-width="1" stroke-dasharray="2 3"/>
+    <line x1="676" y1="370" x2="784" y2="370" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/>
+    <path d="M640,280 C668,330 690,368 720,368 C752,368 790,335 832,288" fill="none" stroke="#6d28d9" stroke-width="2.2"/>
+    <circle cx="720" cy="368" r="3.6" fill="#ffffff" stroke="#6d28d9" stroke-width="2"/>
+    <text x="720" y="387" font-size="11.5" fill="#3b0764" text-anchor="middle">κ̂</text>
+    <text x="630" y="331" font-size="10" fill="#7c3aed">χ²₁ 95%</text>
+    <text x="619" y="300" font-size="10" fill="#64748b" text-anchor="end" transform="rotate(-90 619 300)">deviance</text>
+  </g>
+  <text x="729" y="405" font-size="10.5" fill="#64748b" text-anchor="middle">profile likelihood → 95% interval for κ</text>
+  <g font-size="11.5" fill="#334155">
+    <text x="612" y="431">▸ global log-κ grid search</text>
+    <text x="612" y="450">▸ noise-robust peak refinement</text>
+    <text x="612" y="469">▸ θ re-optimised at every κ</text>
+    <text x="612" y="488">▸ 95% profile-likelihood interval</text>
+    <text x="612" y="507">▸ re-checked at 100× tighter rtol</text>
+    <text x="612" y="526">▸ Poisson fit for comparison (AIC)</text>
+    <text x="612" y="545">▸ per-year κ<tspan font-size="8.5" dy="3">y</tspan><tspan dy="-3"> inversion (diagnostic)</tspan></text>
+  </g>
+  <rect x="610" y="566" width="238" height="70" rx="9" fill="#6d28d9"/>
+  <text x="729" y="590" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">Fitted κ held fixed</text>
+  <text x="729" y="608" font-size="11" fill="#ede9fe" text-anchor="middle">in every climate and schedule</text>
+  <text x="729" y="624" font-size="11" fill="#ede9fe" text-anchor="middle">comparison (no recalibration)</text>
+  <text x="856" y="682" font-size="10.5" fill="#94a3b8" text-anchor="end">stages 2, 6</text>
+
+  <!-- ===================== 4. ANALYSES ===================== -->
+  <g filter="url(#sh)" fill="#fffbeb" stroke="#fcd34d">
+    <rect x="894" y="135" width="271" height="128" rx="10"/><rect x="1179" y="135" width="271" height="128" rx="10"/>
+    <rect x="894" y="275" width="271" height="128" rx="10"/><rect x="1179" y="275" width="271" height="128" rx="10"/>
+    <rect x="894" y="415" width="271" height="128" rx="10"/><rect x="1179" y="415" width="271" height="128" rx="10"/>
+    <rect x="894" y="555" width="271" height="135" rx="10"/><rect x="1179" y="555" width="271" height="135" rx="10"/>
+  </g>
+  <g font-size="12" fill="#334155">
+    <!-- row 1 -->
+    <text x="910" y="161" font-size="14.5" font-weight="700" fill="#b45309">Climate counterfactuals</text>
+    <text x="910" y="185">Trend removed from temperature,</text>
+    <text x="910" y="203">humidity or both; 2010 climate</text>
+    <text x="910" y="221">repeated → reduction in modelled</text>
+    <text x="910" y="239">local burden, 2010–2025 and 2025</text>
+
+    <text x="1195" y="161" font-size="14.5" font-weight="700" fill="#b45309">Common introduction schedules</text>
+    <text x="1195" y="185">One seasonal import profile for all</text>
+    <text x="1195" y="203">years (equal-year, volume-weighted)</text>
+    <text x="1195" y="221">→ amplification ratio,</text>
+    <text x="1195" y="239">2020–2025 vs 2010–2014</text>
+    <!-- row 2 -->
+    <text x="910" y="301" font-size="14.5" font-weight="700" fill="#b45309">Factorial allocation</text>
+    <text x="910" y="325">Climate × introductions, 2 × 2;</text>
+    <text x="910" y="343">change split into climate,</text>
+    <text x="910" y="361">introduction and interaction parts</text>
+
+    <text x="1195" y="301" font-size="14.5" font-weight="700" fill="#b45309">Leave-one-year-out</text>
+    <text x="1195" y="325">Each season's local count withheld;</text>
+    <text x="1195" y="343">16 refits × 2 observation models</text>
+    <text x="1195" y="361">→ calibration influence of each year</text>
+    <!-- row 3 -->
+    <text x="910" y="441" font-size="14.5" font-weight="700" fill="#b45309">κ-interval sensitivity</text>
+    <text x="910" y="465">Headline contrasts across the 95%</text>
+    <text x="910" y="483">profile interval of κ; re-solved at</text>
+    <text x="910" y="501">rtol 10⁻⁸ and 10⁻¹⁰, dense sweep</text>
+
+    <text x="1195" y="441" font-size="14.5" font-weight="700" fill="#b45309">Structural variants</text>
+    <text x="1195" y="465">9 alternative structures: climate bias,</text>
+    <text x="1195" y="483">humidity, rainfall habitat, import</text>
+    <text x="1195" y="501">timing, incubation, mortality, ...</text>
+    <text x="1195" y="519">each recalibrated under both models</text>
+    <!-- row 4 -->
+    <text x="910" y="581" font-size="14.5" font-weight="700" fill="#b45309">Response surface</text>
+    <text x="910" y="605">Mean amplification 2020–2025</text>
+    <text x="910" y="623">over a grid of temperature ×</text>
+    <text x="910" y="641">humidity shifts</text>
+
+    <text x="1195" y="581" font-size="14.5" font-weight="700" fill="#b45309">Parameter ensemble</text>
+    <text x="1195" y="605">150 Latin-hypercube draws of 15</text>
+    <text x="1195" y="623">parameters, each recalibrated →</text>
+    <text x="1195" y="641">percentile ranges and PRCC</text>
+    <text x="1195" y="659" font-size="11" fill="#64748b">the only random step (fixed seed)</text>
+  </g>
+  <g font-size="10.5" fill="#94a3b8" text-anchor="end">
+    <text x="1157" y="255">stage 3</text><text x="1442" y="255">stage 3</text>
+    <text x="1157" y="395">stage 3</text><text x="1442" y="395">stage 5</text>
+    <text x="1157" y="535">stage 7</text><text x="1442" y="535">stage 8</text>
+    <text x="1157" y="682">stage 9</text><text x="1442" y="682">stage 10</text>
+  </g>
+  <!-- glyphs: response surface heat map, ensemble histogram -->
+  <g stroke="#ffffff" stroke-width="1">
+    <rect x="1088" y="598" width="13" height="13" fill="#fde68a"/><rect x="1101" y="598" width="13" height="13" fill="#fcd34d"/><rect x="1114" y="598" width="13" height="13" fill="#f59e0b"/><rect x="1127" y="598" width="13" height="13" fill="#ea580c"/><rect x="1140" y="598" width="13" height="13" fill="#b91c1c"/>
+    <rect x="1088" y="611" width="13" height="13" fill="#fef3c7"/><rect x="1101" y="611" width="13" height="13" fill="#fde68a"/><rect x="1114" y="611" width="13" height="13" fill="#fbbf24"/><rect x="1127" y="611" width="13" height="13" fill="#f59e0b"/><rect x="1140" y="611" width="13" height="13" fill="#dc2626"/>
+    <rect x="1088" y="624" width="13" height="13" fill="#fffbeb"/><rect x="1101" y="624" width="13" height="13" fill="#fef3c7"/><rect x="1114" y="624" width="13" height="13" fill="#fde68a"/><rect x="1127" y="624" width="13" height="13" fill="#fbbf24"/><rect x="1140" y="624" width="13" height="13" fill="#ea580c"/>
+  </g>
+  <g fill="#f59e0b">
+    <rect x="1376" y="634" width="8" height="5"/><rect x="1386" y="624" width="8" height="15"/><rect x="1396" y="609" width="8" height="30"/>
+    <rect x="1406" y="604" width="8" height="35"/><rect x="1416" y="616" width="8" height="23"/><rect x="1426" y="629" width="8" height="10"/>
+  </g>
+
+  <!-- ===================== flow arrows ===================== -->
+  <g stroke="#475569" stroke-width="2" marker-end="url(#ah)">
+    <line x1="271" y1="412" x2="298" y2="412"/>
+    <line x1="565" y1="412" x2="592" y2="412"/>
+    <line x1="865" y1="412" x2="892" y2="412"/>
+  </g>
+  <g stroke="#94a3b8" stroke-width="1.6" fill="none">
+    <path d="M432,691 V716"/><path d="M729,691 V716"/><path d="M1172,691 V716"/>
+    <path d="M260,716 H1220"/>
+  </g>
+  <g stroke="#94a3b8" stroke-width="1.6" marker-end="url(#ah)">
+    <line x1="260" y1="716" x2="260" y2="748"/><line x1="740" y1="716" x2="740" y2="748"/>
+    <line x1="1220" y1="716" x2="1220" y2="748"/>
+    <line x1="972" y1="801" x2="986" y2="801"/>
+  </g>
+
+  <!-- ===================== 5. OUTPUTS ===================== -->
+  <circle cx="42" cy="735" r="11" fill="#15803d"/><text x="42" y="739.5" fill="#fff" text-anchor="middle" font-size="12" font-weight="700">5</text>
+  <text x="60" y="740" font-size="13" font-weight="700" letter-spacing="1.2" fill="#15803d">OUTPUTS</text>
+  <g filter="url(#sh)" fill="#f0fdf4" stroke="#86efac">
+    <rect x="30" y="752" width="460" height="98" rx="10"/><rect x="510" y="752" width="460" height="98" rx="10"/>
+    <rect x="990" y="752" width="460" height="98" rx="10"/>
+  </g>
+  <g font-size="12" fill="#334155">
+    <text x="46" y="777" font-size="14.5" font-weight="700" fill="#15803d">Verification checks</text>
+    <text x="46" y="800">PASS / WARN / FAIL checks of likelihoods, profile bounds,</text>
+    <text x="46" y="818">unit-import scaling, ODE tolerances, refits and ensemble</text>
+    <text x="46" y="836">draws, written to <tspan font-family="Consolas, Menlo, monospace" font-size="11.5">checks.csv</tspan></text>
+
+    <text x="526" y="777" font-size="14.5" font-weight="700" fill="#15803d">Tables</text>
+    <text x="526" y="800"><tspan font-family="Consolas, Menlo, monospace" font-size="11.5">outputs/raw/</tspan> — tidy CSV files holding every result;</text>
+    <text x="526" y="818">every row labelled by observation model, scenario</text>
+    <text x="526" y="836">and schedule</text>
+
+    <text x="1006" y="777" font-size="14.5" font-weight="700" fill="#15803d">Manuscript displays</text>
+    <text x="1006" y="800"><tspan font-family="Consolas, Menlo, monospace" font-size="11.5">outputs/</tspan> — main and supplementary figures</text>
+    <text x="1006" y="818">(PDF + PNG), tables and the values quoted in the</text>
+    <text x="1006" y="836">text, drawn from the raw tables</text>
+  </g>
+  <g font-size="10.5" fill="#94a3b8" text-anchor="end">
+    <text x="482" y="777">stages 4, 11</text><text x="962" y="777">stage 12</text><text x="1442" y="777">stage 13</text>
+  </g>
+
+  <!-- ===================== footer ===================== -->
+  <rect x="30" y="870" width="1420" height="54" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="740" y="892" font-size="12.5" fill="#0f172a" text-anchor="middle"><tspan font-family="Consolas, Menlo, monospace" font-weight="600">Rscript run_pipeline.R [--no-ensemble]</tspan><tspan fill="#475569">   ·   stages cached under a hash of code, data and settings; resumable after interruption   ·   parallel workers (CHIKV_CORES)</tspan></text>
+  <text x="740" y="912" font-size="12" fill="#475569" text-anchor="middle">Deterministic: re-running reproduces every number exactly. The only random step is the seeded Latin-hypercube design of the ensemble.</text>
+</svg>

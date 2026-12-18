@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article below and this software."
+title: "chikvfrance: climate-conditioned amplification of chikungunya in mainland France, 2010-2025 (analysis code)"
+version: 1.0.0
+date-released: "2026-12-18"          # TODO: set to the date of the GitHub release
+license: MIT
+repository-code: "https://github.com/unky4/chikv-climate-france"
+# doi: "10.5281/zenodo.TODO"         # TODO: Zenodo DOI of the archived release
+authors:
+  - family-names: "Suveges"
+    given-names: "Szabolcs Balint"
+    affiliation: "Laboratoire de Mathématiques de Besançon (LmB), University Marie & Louis Pasteur, Besançon, France"
+    email: "szabolcs.suveges@univ-fcomte.fr"
+    orcid: "https://orcid.org/0000-0003-3636-6509"
+# Fabiola Waindja Fotso wrote the initial prototype implementation (see README, Acknowledgements).
+keywords:
+  - chikungunya
+  - Aedes albopictus
+  - France
+  - autochthonous transmission
+  - imported infections
+  - climate change
+  - climatic receptivity
+  - mathematical modelling
+preferred-citation:
+  type: article
+  title: "Same imports, more transmission: increasing climatic amplification of chikungunya virus, mainland France, 2010-2025 - a modelling study"
+  authors:
+    - family-names: "Suveges"
+      given-names: "Szabolcs Balint"
+      orcid: "https://orcid.org/0000-0003-3636-6509"
+    - family-names: "Fotso"
+      given-names: "Fabiola Waindja"
+    - family-names: "Eftimie"
+      given-names: "Raluca"
+      orcid: "https://orcid.org/0000-0002-9726-1498"
+  status: submitted
+  # journal: "TODO"                  # TODO: add once accepted, with year and DOI
+  # year: TODO
+  # doi: "TODO"

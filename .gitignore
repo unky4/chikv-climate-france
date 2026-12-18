@@ -1,0 +1,33 @@
+# ---- results: everything the pipeline writes (reproducible from code + data) ----
+outputs/
+
+# ---- raw download caches (data-raw/download_data.R) ----
+data-raw/cache_openmeteo/
+
+# ---- input data that should not be redistributed ----
+# All four input tables are included in this repository (see data/README.md for
+# licences). To keep a file out of version control, uncomment its line; the
+# pipeline then rebuilds it from the original source on first run.
+# data/cases_annual_france_2010_2026.csv
+# data/cases_weekly_france_2010_2026.csv
+# data-raw/ecdc_clusters_france_2025_2026.csv
+# data/climate_daily_real_2010_2026.csv
+# data/imports_2025_profile.csv
+
+# ---- machine-specific settings ----
+config_local.R
+.Renviron
+
+# ---- R / RStudio / renv ----
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj.user
+renv/library/
+renv/local/
+renv/staging/
+
+# ---- OS clutter ----
+.DS_Store
+Thumbs.db
+desktop.ini

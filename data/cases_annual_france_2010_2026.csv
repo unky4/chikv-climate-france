@@ -1,0 +1,18 @@
+year,total_reported,imported,locally_acquired,source
+2010,44.0,42.0,2,ECDC Surveillance Atlas (API export 2026-11-09)
+2011,12.0,12.0,0,ECDC Surveillance Atlas (API export 2026-11-09)
+2012,11.0,10.0,0,ECDC Surveillance Atlas (API export 2026-11-09)
+2013,12.0,12.0,0,ECDC Surveillance Atlas (API export 2026-11-09)
+2014,788.0,775.0,12,ECDC Surveillance Atlas (API export 2026-11-09)
+2015,68.0,68.0,0,ECDC Surveillance Atlas (API export 2026-11-09)
+2016,42.0,42.0,0,ECDC Surveillance Atlas (API export 2026-11-09)
+2017,35.0,18.0,17,ECDC Surveillance Atlas (API export 2026-11-09)
+2018,16.0,16.0,0,ECDC Surveillance Atlas (API export 2026-11-09)
+2019,108.0,107.0,0,ECDC Surveillance Atlas (API export 2026-11-09)
+2020,13.0,13.0,0,ECDC Surveillance Atlas (API export 2026-11-09)
+2021,3.0,3.0,0,ECDC Surveillance Atlas (API export 2026-11-09)
+2022,23.0,23.0,0,ECDC Surveillance Atlas (API export 2026-11-09)
+2023,39.0,39.0,0,ECDC Surveillance Atlas (API export 2026-11-09)
+2024,35.0,34.0,1,ECDC Surveillance Atlas (API export 2026-11-09)
+2025,3207.0,2398.0,809,"Sante publique France 2025 bulletin (imported 2398, local 809); ECDC seasonal surveillance final 2025 (local 788)"
+2026,,,207,"ECDC seasonal surveillance 2026 case_summary.csv (local, YTD); imported 2026 not yet published"

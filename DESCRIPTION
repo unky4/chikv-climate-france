@@ -1,0 +1,38 @@
+Package: chikvfrance
+Title: Climate-Conditioned Amplification of Chikungunya in Mainland France, 2010-2025
+Version: 1.0.0
+Authors@R: c(
+    person("Szabolcs Balint", "Suveges", email = "szabolcs.suveges@univ-fcomte.fr",
+           role = c("aut", "cre"), comment = c(ORCID = "0000-0003-3636-6509")),
+    person("Fabiola Waindja", "Fotso", role = "ctb", comment = "initial prototype implementation"),
+    person("Agence Nationale de la Recherche", role = "fnd",
+           comment = "grant ANR-25-CE23-0563-01"))
+Description: Research compendium for a retrospective mechanistic analysis of
+    chikungunya transmission in mainland France. A climate-driven SEIR-SEI
+    model of Aedes albopictus and humans is calibrated to observed imported and
+    locally acquired cases (negative-binomial primary, Poisson comparison) and
+    used for conditional climate counterfactuals, common-introduction-schedule
+    comparisons, leave-one-year-out calibration influence, sensitivity across
+    the calibration interval, structural variants and a parameter ensemble.
+    This file records dependencies only; the analysis is run as a pipeline
+    (Rscript run_pipeline.R, see README.md), not installed as a package.
+License: MIT + file LICENSE
+URL: https://github.com/unky4/chikv-climate-france
+BugReports: https://github.com/unky4/chikv-climate-france/issues
+Encoding: UTF-8
+Depends: R (>= 4.3)
+Imports:
+    deSolve,
+    dplyr,
+    tidyr,
+    readr,
+    lubridate,
+    tibble,
+    purrr,
+    ggplot2,
+    patchwork,
+    jsonlite,
+    parallel,
+    tools,
+    stats,
+    utils
